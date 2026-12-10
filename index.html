@@ -5681,7 +5681,7 @@ function makeSearchTerms(query,aliasList){
  const raw=normalizeSearch(query).replace(/[？?！!，,；;、/]+/g," ").trim();
  let terms=raw.split(/\s+/).filter(Boolean);
  // A complete acronym phrase such as 'rank ic' or 'newey west' is one search term.
- if(aliasList.some(g=>g.some(a=>normalizeSearch(a)===raw)))terms=[raw];
+ if(searchFamilies[compactSearch(raw)]||aliasList.some(g=>g.some(a=>normalizeSearch(a)===raw)))terms=[raw];
  else {
    const sorted=aliasList.flat().map(normalizeSearch).filter(a=>a.length>=3).sort((a,b)=>b.length-a.length);
    let rest=" "+raw+" ";const found=[];
